@@ -1,0 +1,24 @@
+[package]
+name = "DeadOS"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "DeadOS"
+test = false
+bench = false
+
+[dependencies]
+bootloader = "0.9"
+x86_64 = { version = "0.15.2", default-features = false, features = ["instructions"] }
+
+[build-dependencies]
+bootimage = "0.10.3"
+
+[profile.dev]
+panic = "abort"
+opt-level = 1
+
+[profile.release]
+panic = "abort"
+opt-level = 3
